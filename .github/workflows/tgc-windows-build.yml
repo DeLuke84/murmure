@@ -1,0 +1,15 @@
+name: tgc-windows-build
+# Fork-only helper: builds an unsigned Windows installer from this branch.
+# The signing step of build-windows.yml fails without secrets; the unsigned
+# installer is uploaded as the artifact "unsigned-binaries" before that step.
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    build:
+        uses: ./.github/workflows/build-windows.yml
+        with:
+            dry: false
