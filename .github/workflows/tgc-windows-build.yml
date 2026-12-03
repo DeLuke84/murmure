@@ -3,7 +3,8 @@ name: tgc-windows-build
 # The signing step of build-windows.yml fails without secrets; the unsigned
 # installer is uploaded as the artifact "unsigned-binaries" before that step.
 on:
-    workflow_dispatch:
+    push:
+        branches: [tgc-windows-build]
 
 permissions:
     contents: read
