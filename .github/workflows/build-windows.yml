@@ -7,6 +7,11 @@ on:
                 description: Prevent signing and upload
                 required: false
                 type: boolean
+            skip_sign:
+                default: false
+                description: Build and upload the unsigned installers, skip signing
+                required: false
+                type: boolean
         secrets:
             TAURI_PRIVATE_KEY:
                 required: false
@@ -92,7 +97,7 @@ jobs:
                   if-no-files-found: error
 
             - name: SignPath Sign
-              if: ${{ inputs.dry == false }}
+              if: ${{ inputs.dry == false && inputs.skip_sign == false }}
               uses: signpath/github-action-submit-signing-request@v2
               with:
                   api-token: '${{ secrets.SIGNPATH_API_TOKEN }}'
@@ -104,7 +109,7 @@ jobs:
                   output-artifact-directory: 'signed_artifacts'
 
             - name: Restore Tauri signing key
-              if: ${{ inputs.dry == false }}
+              if: ${{ inputs.dry == false && inputs.skip_sign == false }}
               env:
                   TAURI_PRIVATE_KEY: ${{ secrets.TAURI_PRIVATE_KEY }}
               run: |
@@ -112,7 +117,7 @@ jobs:
               shell: pwsh
 
             - name: Sign & Package
-              if: ${{ inputs.dry == false }}
+              if: ${{ inputs.dry == false && inputs.skip_sign == false }}
               env:
                   TAURI_PRIVATE_KEY_PATH: tauri.key
                   TAURI_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_KEY_PASSWORD }}
@@ -139,7 +144,7 @@ jobs:
                   }
 
             - name: Upload artifact (1 day)
-              if: ${{ inputs.dry == false }}
+              if: ${{ inputs.dry == false && inputs.skip_sign == false }}
               uses: actions/upload-artifact@v4
               with:
                   name: murmure-windows-x64

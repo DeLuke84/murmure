@@ -1,0 +1,12 @@
+name: tgc-windows-build
+# Fork only: builds the unsigned Windows installers of the TGC build on every push to tgc/main.
+on:
+    push:
+        branches: [tgc/main]
+permissions:
+    contents: read
+jobs:
+    build:
+        uses: ./.github/workflows/build-windows.yml
+        with:
+            skip_sign: true
