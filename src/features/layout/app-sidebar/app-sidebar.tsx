@@ -34,7 +34,6 @@ import {
     SidebarMenuSubButton,
 } from '../../../components/sidebar';
 import { useGetVersion } from '../hooks/use-get-version';
-import { UpdateChecker } from '../../update-checker/update-checker';
 import { Separator } from '@/components/separator';
 import { useTranslation } from '@/i18n';
 import { useDictionaryRevampSeen } from '@/features/personalize/custom-dictionary/hooks/use-dictionary-revamp-seen';
@@ -283,7 +282,6 @@ export const AppSidebar = () => {
                 </Link>
                 <Separator />
                 <div className="flex items-center gap-2 justify-center">
-                    <UpdateChecker />
                     <p className="text-xs text-muted-foreground">{version}</p>
                 </div>
             </SidebarFooter>
