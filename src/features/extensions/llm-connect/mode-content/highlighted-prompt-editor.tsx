@@ -1,4 +1,8 @@
-import Editor from 'react-simple-code-editor';
+import EditorModule from 'react-simple-code-editor';
+
+// The package is CommonJS with `exports.default`. Since Vite 8 the default import
+// yields the module object in the build, so take its `default` when present.
+const Editor = (EditorModule as unknown as { default?: typeof EditorModule }).default ?? EditorModule;
 
 interface HighlightedPromptEditorProps {
     value: string;
