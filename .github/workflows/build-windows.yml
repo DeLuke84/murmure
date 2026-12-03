@@ -65,7 +65,7 @@ jobs:
                   Get-ChildItem .\resources -Recurse | Select-Object FullName, Length
 
             - name: Install frontend deps
-              run: pnpm install --ignore-scripts
+              run: pnpm install --frozen-lockfile --ignore-scripts
               shell: pwsh
 
             - name: Build SmartMic frontend
@@ -73,7 +73,7 @@ jobs:
               shell: pwsh
 
             - name: Build
-              run: pnpm tauri build ${{ inputs.dry && '--no-bundle' || '' }}
+              run: pnpm tauri build ${{ inputs.dry && '--no-bundle' || '' }} -- --locked
               shell: pwsh
 
             - name: Prepare unsigned artifacts
